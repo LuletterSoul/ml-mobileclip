@@ -333,9 +333,19 @@ def reparameterize_model(model: torch.nn.Module) -> nn.Module:
     Returns:
         MobileOne model in inference mode.
     """
+    # Import here to avoid circular imports
+    from mobileclip.modules.image.fastvithd_opt import (
+        PoolMixer,
+        LocalWindowAttn,
+        FastConvFFN,
+        PoolMixerBlock,
+        AttentionBlockOpt,
+    )
+    _skip_types = (PoolMixer, LocalWindowAttn, FastConvFFN, PoolMixerBlock, AttentionBlockOpt)
+
     # Avoid editing original graph
     model = copy.deepcopy(model)
     for module in model.modules():
-        if hasattr(module, "reparameterize"):
+        if hasattr(module, "reparameterize") and not isinstance(module, _skip_types):
             module.reparameterize()
     return model

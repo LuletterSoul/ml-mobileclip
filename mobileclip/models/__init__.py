@@ -8,3 +8,4 @@ from .mci import (
     mci2,
 )
 from .vit import vit_b16
+from mobileclip.modules.image.fastvithd_opt import fastvithd_opt
